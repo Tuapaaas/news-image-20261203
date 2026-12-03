@@ -2,10 +2,12 @@
 // Copies the pre-rendered front page (entry.png, drawn by render.py)
 // into the grader's output directory as /output/entry.png.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const src = join(process.cwd(), "entry.png");
+const here = dirname(fileURLToPath(import.meta.url));
+const src = join(here, "entry.png");
 const dest = join(outDir, "entry.png");
 
 if (!existsSync(src)) {
